@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --paper: #faf7f0;
+  --surface: #ffffff;
+  --ink: #23291f;
+  --ink-soft: #5b6156;
+  --moss: #3f5546;
+  --moss-strong: #2c3d31;
+  --rose: #c6577a;
+  --rose-strong: #a83f60;
+  --gold: #b0812c;
+  --sand: #e8e1d3;
+  --sand-strong: #d8cfba;
+  --ring: #c6577a;
+  --danger: #b3432f;
+}
+
+.dark {
+  --paper: #171b16;
+  --surface: #1e2419;
+  --ink: #ede9dc;
+  --ink-soft: #ada99a;
+  --moss: #8fb79b;
+  --moss-strong: #a9d0b5;
+  --rose: #e08aa6;
+  --rose-strong: #ef9fb8;
+  --gold: #d9ab5a;
+  --sand: #313a2b;
+  --sand-strong: #3d4736;
+  --ring: #e08aa6;
+  --danger: #e2846f;
+}
+
+* {
+  border-color: var(--sand);
+}
+
+html, body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--rose);
+  color: white;
+}
+
+.stamp-check {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.35rem;
+  border: 1.6px solid var(--sand-strong);
+  background: var(--surface);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.1s ease, background-color 0.1s ease;
+}
+.stamp-check:hover { border-color: var(--rose); }
+.stamp-check:checked { background: var(--moss); border-color: var(--moss); }
+.stamp-check:checked::after {
+  content: "";
+  position: absolute;
+  left: 0.32rem;
+  top: 0.12rem;
+  width: 0.32rem;
+  height: 0.58rem;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+.stamp-check:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { height: 8px; width: 8px; }
+::-webkit-scrollbar-thumb { background: var(--sand-strong); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
